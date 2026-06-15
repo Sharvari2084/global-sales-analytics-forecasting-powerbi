@@ -282,7 +282,6 @@ Predicts future sales performance based on historical trends.
 * Improved budgeting
 * Strategic decision making
 * Demand forecasting
-
 ---
 
 # 📊 Key Business Insights
@@ -295,31 +294,21 @@ Predicts future sales performance based on historical trends.
 * December recorded the highest sales performance.
 * Global sales are distributed across six countries.
 * Forecasting predicts future trends and supports proactive business planning.
-
 ---
 
 # 📁 Repository Structure
 
 ```text
+
 Sales-Performance-Dashboard/
 │
-├── Dataset/
-│   ├── Sales Dataset
-│   └── Data Model
-│
-├── Report/
-│   ├── Sales Performance Dashboard
-│   └── Sales Forecast Dashboard
-│
-├── Screenshots/
-│   ├── dashboard-overview.png
-│   ├── forecasting-dashboard.png
-│
-├── README.md
-│
-└── Sales_Performance.pbip
+├── Dataset/          # Power BI semantic model and dataset files
+├── Report/           # Report layout and visualization definitions
+├── Screenshots/      # Dashboard screenshots
+├── README.md         # Project documentation
+├── .gitignore        # Git ignore configuration
+└── Global-Sales-Analytics.pbip
 ```
-
 ---
 
 # 🚀 Future Enhancements
