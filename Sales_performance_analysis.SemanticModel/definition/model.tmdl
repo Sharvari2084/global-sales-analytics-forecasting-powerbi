@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["locations","people","products","sales"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.140.1205.0 (25.02)+2ab3defe107764e1cf486b42122d9362df7f34ea
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table locations
+ref table people
+ref table products
+ref table sales
+ref table DateTableTemplate_437ddde5-934f-45a9-8af6-cac746b168c6
+ref table LocalDateTable_5d7b7dd8-3f8b-4119-aa25-bdbb5903fc43
+
+ref cultureInfo en-US
+

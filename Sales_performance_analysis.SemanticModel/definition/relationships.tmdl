@@ -1,0 +1,17 @@
+relationship a30cf82b-efee-49b2-b890-d114db419098
+	joinOnDateBehavior: datePartOnly
+	fromColumn: sales.Date
+	toColumn: LocalDateTable_5d7b7dd8-3f8b-4119-aa25-bdbb5903fc43.Date
+
+relationship AutoDetected_07c8f514-7aa6-43d3-818c-5fe391d92ead
+	fromColumn: sales.'Sales Person'
+	toColumn: people.'Sales person'
+
+relationship AutoDetected_bf4c9eb7-1053-47c2-b578-7a41749b45ba
+	fromColumn: sales.Product
+	toColumn: products.Product
+
+relationship 8493e027-a03d-2f1a-e736-917aeb72af69
+	fromColumn: sales.Geography
+	toColumn: locations.Geo
+

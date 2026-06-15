@@ -1,0 +1,104 @@
+table sales
+	lineageTag: f89504f6-9167-429e-bdff-ae7aca73d1ef
+
+	column 'Sales Person'
+		dataType: string
+		lineageTag: 564e680f-1eee-4048-a097-a84212d4f4c5
+		summarizeBy: none
+		sourceColumn: Sales Person
+
+		annotation SummarizationSetBy = Automatic
+
+	column Geography
+		dataType: string
+		lineageTag: 2d4adc86-1540-4690-811a-c9159d66691e
+		summarizeBy: none
+		sourceColumn: Geography
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 3dd16632-b6b9-4557-8377-65c4a4457e36
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 12daa8d1-b0d6-404e-9a02-18560b44a226
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: a30cf82b-efee-49b2-b890-d114db419098
+			defaultHierarchy: LocalDateTable_5d7b7dd8-3f8b-4119-aa25-bdbb5903fc43.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Amount
+		dataType: int64
+		formatString: 0
+		lineageTag: 18386f1a-96fb-4845-b67d-c83f3575a955
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customers
+		dataType: int64
+		formatString: 0
+		lineageTag: 827c9af9-bb93-4fb0-bca9-bc204e520fab
+		summarizeBy: sum
+		sourceColumn: Customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column Boxes
+		dataType: int64
+		formatString: 0
+		lineageTag: 04871b09-0cd6-414a-97f3-b2e75fd82520
+		summarizeBy: sum
+		sourceColumn: Boxes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = sales[Date].[Year]
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fa959fb-0980-4cb6-bdd0-430c89a20de1
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = sales[Date].[Month]
+		lineageTag: c6e480bd-46d3-4037-8d2e-795748c6f963
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sales = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Dell\Downloads\pb-sales-data-blank.xlsx"), null, true),
+				    sales_Table = Source{[Item="sales",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(sales_Table,{{"Sales Person", type text}, {"Geography", type text}, {"Product", type text}, {"Date", type date}, {"Amount", Int64.Type}, {"Customers", Int64.Type}, {"Boxes", Int64.Type}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"Geography", Text.Trim, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Trimmed Text",{{"Geography", Text.Trim, type text}})
+				in
+				    #"Trimmed Text1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

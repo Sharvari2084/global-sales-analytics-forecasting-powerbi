@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 82.873787656016134,
+            "y": 312.81618376833643
+          },
+          "nodeIndex": "locations",
+          "nodeLineageTag": "6f1553f4-cc5a-44b9-b911-8b3c99d19d3d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 656.30547757994418,
+            "y": 292.31871248213895
+          },
+          "nodeIndex": "people",
+          "nodeLineageTag": "5cdda1be-fefc-4664-b56e-2fd96e47eee5",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -4.8595871802458248
+          },
+          "nodeIndex": "products",
+          "nodeLineageTag": "41ab2183-0020-4eba-a084-38c7835be2b6",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 334.20156119318534,
+            "y": -50
+          },
+          "nodeIndex": "sales",
+          "nodeLineageTag": "f89504f6-9167-429e-bdff-ae7aca73d1ef",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 3
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 63.28708772323418,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

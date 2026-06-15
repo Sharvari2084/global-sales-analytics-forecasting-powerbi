@@ -1,0 +1,48 @@
+table locations
+	lineageTag: 6f1553f4-cc5a-44b9-b911-8b3c99d19d3d
+
+	measure 'Total Amount' = sum(sales[Amount])
+		formatString: 0
+		lineageTag: 81ed5d8a-9304-4500-b27c-dda1e82c1fd8
+
+	measure 'Total Boxes' = sum(sales[Boxes])
+		formatString: 0
+		lineageTag: fc74075d-edf3-4a41-b24a-fd98d04fe8b5
+
+	measure 'Amount Per Box' = [Total Amount]/[Total Boxes]
+		lineageTag: fa9930b6-4253-4676-a34e-306fcc5fcc94
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Costumers' = sum(sales[Customers])
+		formatString: 0
+		lineageTag: 0049c137-f24e-499c-b4d2-bf6a56d0c1d9
+
+	column Geo
+		dataType: string
+		lineageTag: 57b69f57-535a-4b28-a78f-b45754264b23
+		summarizeBy: none
+		sourceColumn: Geo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 0ff04add-8089-49c2-83b7-031e476c8da9
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition locations = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Dell\Downloads\pb-sales-data-blank.xlsx"), null, true),
+				    locations_Table = Source{[Item="locations",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(locations_Table,{{"Geo", type text}, {"Region", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

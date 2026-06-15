@@ -1,0 +1,42 @@
+table products
+	lineageTag: 41ab2183-0020-4eba-a084-38c7835be2b6
+
+	column Product
+		dataType: string
+		lineageTag: 46b7b7e6-97a3-4d81-8c83-00f0c5d363a0
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: c9cba767-67c2-4705-ac8d-72e1caf3fd76
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: be77a49c-2f1b-4987-9730-b6658c77a2a5
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	partition products = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Dell\Downloads\pb-sales-data-blank.xlsx"), null, true),
+				    products_Table = Source{[Item="products",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(products_Table,{{"Product", type text}, {"Category", type text}, {"Size", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","Other","Beverages",Replacer.ReplaceText,{"Category"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
